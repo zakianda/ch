@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صانع الشهادات - شهادات تقديرية احترافية</title>
+    <!-- Google Fonts -->
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&family=Amiri:wght@400;700&family=Lateef&family=Reem+Kufi:wght@400;700&family=Scheherazade+New:wght@400;700&family=Almarai:wght@300;400;700&family=Lemonada:wght@400;700&family=Changa:wght@400;700&family=Mada:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-certificate"></i></div>
+                <div class="logo-text">
+                    <h1>صانع الشهادات</h1>
+                    <span>شهادات تقديرية احترافية</span>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="#templates">النماذج</a>
+                <a href="#how-it-works">كيفية الاستخدام</a>
+                <a href="#contact">اتصل بنا</a>
+            </nav>
+            <div class="header-actions">
+                <!-- Actions removed -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-content">
+            <span class="badge">🔥 أكثر من 10,000 شهادة تم إنشاؤها</span>
+            <h1 class="hero-title">أنشئ شهادات تقديرية <span class="highlight">احترافية في دقائق</span></h1>
+            <p class="hero-subtitle">أداة سهلة وسرعة لإنشاء شهادات تقدير للطلاب والموظفين. اختر من بين قوالب متعددة وخصص
+                التصميم حسب احتياجك.</p>
+            <div class="hero-buttons">
+                <a href="#maker-section" class="btn btn-primary">ابدأ الآن</a>
+                <a href="#how-it-works" class="btn btn-outline">كيف يعمل؟</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="steps-section" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>كيف يعمل؟</h2>
+                <p>ثلاث خطوات بسيطة للحصول على شهادتك</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon">1</div>
+                    <h3>اختر القالب</h3>
+                    <p>اختر من بين مجموعة متنوعة من القوالب الاحترافية</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">2</div>
+                    <h3>أدخل البيانات</h3>
+                    <p>أضف اسم الطالب وسبب التكريم والتفاصيل الأخرى</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">3</div>
+                    <h3>حمل الشهادة</h3>
+                    <p>احصل على شهادتك بصيغة صورة عالية الجودة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App / Tool Section -->
+    <section class="maker-section" id="maker-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>صانع الشهادات</h2>
+                <p>اختر قالباً، أدخل البيانات، وحمل شهادتك الاحترافية</p>
+            </div>
+
+            <div class="app-layout">
+                <!-- PREVIEW AREA (Left Side) -->
+                <div class="preview-area">
+                    <div class="preview-header">
+                        <div class="preview-title"><i class="fa-solid fa-eye"></i> معاينة الشهادة</div>
+                        <div class="zoom-controls">
+                            <button id="zoom-out"><i class="fa-solid fa-minus"></i></button>
+                            <span id="zoom-level">100%</span>
+                            <button id="zoom-in"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="canvas-wrapper">
+                        <div id="certificate-canvas" class="certificate-canvas">
+                            <div class="cert-background" id="cert-bg"></div>
+                            <div class="cert-frame" id="cert-frame"></div>
+                            <div class="cert-elements" id="cert-elements">
+                                <!-- Default Content -->
+                                <div class="text-element" contenteditable="true"
+                                    style="top: 60px; left: 50%; transform: translateX(-50%); font-family: 'Mada', sans-serif; font-size: 24px; color: #555;">
+                                    اسم المؤسسة</div>
+                                <div class="text-element" contenteditable="true"
+                                    style="top: 130px; left: 50%; transform: translateX(-50%); font-family: 'Cairo', sans-serif; font-size: 48px; font-weight: 700; color: #333;">
+                                    شهادة تفوق وتقدير</div>
+                                <div class="text-element" contenteditable="true"
+                                    style="top: 220px; left: 50%; transform: translateX(-50%); font-family: 'Tajawal', sans-serif; font-size: 20px; color: #555;">
+                                    تتشرف إدارة المدرسة بمنح الطالب/ة</div>
+                                <div class="text-element" contenteditable="true"
+                                    style="top: 280px; left: 50%; transform: translateX(-50%); font-family: 'Reem Kufi', sans-serif; font-size: 54px; font-weight: bold; color: #d97706;">
+                                    إسم الطالب/ة</div>
+                                <div class="text-element multiline" contenteditable="true"
+                                    style="top: 380px; left: 50%; transform: translateX(-50%); font-family: 'Tajawal', sans-serif; font-size: 18px; width: 600px; text-align: center; color: #666; line-height: 1.8;">وذلك تقديراً لتميزه الأخلاقي والعلمي واجتهاده الملحوظ خلال العام الدراسي، متمنين له مزيداً من التفوق والنجاح.</div>
+                                <div class="text-element" contenteditable="true"
+                                    style="top: 480px; left: 20%; transform: translateX(-50%); font-family: 'Tajawal', sans-serif; font-size: 18px; color: #333; border-top: 2px solid #333; padding-top: 5px; width: 150px; text-align: center;">
+                                    المدير العام</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preview-footer">
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-primary btn-block" id="export-btn"><i class="fa-solid fa-image"></i>
+                                صورة (PNG)</button>
+                            <button class="btn btn-outline btn-block" id="export-pdf-btn"><i
+                                    class="fa-solid fa-file-pdf"></i> ملف (PDF)</button>
+                        </div>
+                        <button class="btn btn-text" id="reset-btn">إعادة تعيين</button>
+                    </div>
+                </div>
+
+                <!-- CONTROLS AREA (Right Side) -->
+                <div class="controls-area">
+                    <div class="controls-tabs">
+                        <button class="tab-btn active" data-target="templates-panel">القوالب</button>
+                        <button class="tab-btn" data-target="edit-panel">بيانات الطالب</button>
+                        <button class="tab-btn" data-target="design-panel">التصميم</button>
+                    </div>
+
+                    <!-- Templates Panel -->
+                    <div class="panel active" id="templates-panel">
+                        <div class="panel-header">
+                            <h3>اختر القالب</h3>
+                        </div>
+                        <div class="templates-grid" id="template-grid">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Data Entry Panel (Simplified Edit) -->
+                    <div class="panel" id="edit-panel">
+                        <div class="panel-header">
+                            <h3>بيانات الشهادة</h3>
+                        </div>
+                        <div class="form-group">
+                            <label>عنوان الشهادة</label>
+                            <input type="text" class="input-field" placeholder="مثال: شهادة تفوق وتقدير"
+                                id="input-title">
+                        </div>
+                        <div class="form-group">
+                            <label>اسم المؤسسة</label>
+                            <input type="text" class="input-field" placeholder="مثال: مدرسة النور الدولية"
+                                id="input-org">
+                        </div>
+                        <div class="form-group">
+                            <label>اسم الطالب/ة</label>
+                            <input type="text" class="input-field" placeholder="مثال: أحمد محمد" id="input-name">
+                        </div>
+                        <div class="form-group">
+                            <label>عبارة المقدمة</label>
+                            <input type="text" class="input-field" placeholder="مثال: تتشرف إدارة المدرسة..."
+                                id="input-intro">
+                        </div>
+                        <div class="form-group">
+                            <label>نص الشهادة</label>
+                            <textarea class="input-field" rows="4" placeholder="نص الشكر..." id="input-body"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <div class="notice-box">
+                                <i class="fa-solid fa-info-circle"></i>
+                                <span>يمكنك أيضاً النقر مباشرة على النص في المعاينة لتعديله.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Design Panel -->
+                    <div class="panel" id="design-panel">
+                        <div class="panel-header">
+                            <h3>تخصيص التصميم</h3>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h4>الخلفية</h4>
+                            <div class="item-content">
+                                <div class="color-picker-row">
+                                    <label>لون الخلفية</label>
+                                    <input type="color" id="bg-color-picker" value="#ffffff">
+                                </div>
+                                <div class="gradient-grid" id="gradient-presets"></div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h4>الإطار</h4>
+                            <div class="item-content">
+                                <div class="frames-grid" id="frame-grid"></div>
+                            </div>
+                        </div>
+
+                        <div id="selected-text-controls" class="hidden-controls">
+                            <h4>تنسيق النص المحدد</h4>
+                            <div class="control-row">
+                                <select id="font-family" class="input-field">
+                                    <option value="'Cairo', sans-serif">Cairo (القاهرة)</option>
+                                    <option value="'Tajawal', sans-serif">Tajawal (تجوال)</option>
+                                    <option value="'Amiri', serif">Amiri (أميري)</option>
+                                    <option value="'Lateef', serif">Lateef (لطيف)</option>
+                                    <option value="'Reem Kufi', sans-serif">Reem Kufi (ريم كوفي)</option>
+                                    <option value="'Scheherazade New', serif">Scheherazade (شهرزاد)</option>
+                                    <option value="'Almarai', sans-serif">Almarai (المراعي)</option>
+                                    <option value="'Lemonada', cursive">Lemonada (ليمونادة)</option>
+                                    <option value="'Changa', sans-serif">Changa (تشانغا)</option>
+                                    <option value="'Mada', sans-serif">Mada (مدى)</option>
+                                </select>
+                                <input type="color" id="text-color" value="#000000">
+                            </div>
+                            <div class="control-row">
+                                <input type="range" id="font-size" min="12" max="100" class="range-slider">
+                            </div>
+                            <div class="control-row btn-group">
+                                <button id="text-bold"><i class="fa-solid fa-bold"></i></button>
+                                <button id="text-italic"><i class="fa-solid fa-italic"></i></button>
+                                <button id="text-align-center"><i class="fa-solid fa-align-center"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fa-solid fa-certificate"></i></div>
+                    <h3>صانع الشهادات</h3>
+                </div>
+                <p>أداة سهلة وسريعة لإنشاء شهادات تقديرية للطلاب والموظفين.</p>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#">الرئيسية</a></li>
+                    <li><a href="#templates-panel">القوالب</a></li>
+                    <li><a href="#maker-section">صانع الشهادات</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>روابط مهمة</h4>
+                <ul>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">شروط الاستخدام</a></li>
+                    <li><a href="#">مساعدة</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة 2025 - صانع الشهادات</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
